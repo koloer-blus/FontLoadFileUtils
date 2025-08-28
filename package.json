@@ -1,0 +1,29 @@
+{
+  "name": "font-load-transform",
+  "version": "1.0.0",
+  "description": "自动生成字体配置文件的 Node.js 脚本",
+  "main": "font-config-generator.js",
+  "scripts": {
+    "generate": "node font-config-generator.js",
+    "generate:demo1": "node font-config-generator.js demo1",
+    "test": "node font-config-generator.js demo1 fonts-config-demo1.json fontFamilys-demo1.css",
+    "generate:advanced": "node advanced-font-generator.js",
+    "generate:advanced:demo1": "node advanced-font-generator.js demo1",
+    "test:advanced": "node advanced-font-generator.js demo1 advanced-fonts-config-demo1.json advanced-fontFamilys-demo1.css"
+  },
+  "keywords": [
+    "font",
+    "config",
+    "generator",
+    "css",
+    "ttf",
+    "otf",
+    "woff",
+    "woff2"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}

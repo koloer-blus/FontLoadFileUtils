@@ -98,30 +98,12 @@ class FontConfigGenerator {
         };
     }
 
-    // 生成字体值（英文标识符）
+    // 生成字体值（保持原始格式，只移除特殊字符）
     generateFontValue(label) {
-        // 移除特殊字符，转换为英文标识符
+        // 移除特殊字符，但保留中文字符和基本标点
         return label
-            .replace(/[^\u4e00-\u9fa5a-zA-Z0-9]/g, '')
-            .replace(/[\u4e00-\u9fa5]/g, (char) => {
-                // 简单的中文字符转拼音映射（可以根据需要扩展）
-                const pinyinMap = {
-                    '仓': 'Cang', '耳': 'Er', '与': 'Yu', '墨': 'Mo',
-                    '周': 'Zhou', '珂': 'Ke', '正': 'Zheng', '大': 'Da', '榜': 'Bang', '书': 'Shu',
-                    '澳': 'Ao', '声': 'Sheng', '通': 'Tong', '拼': 'Pin', '音': 'Yin', '鼎': 'Ding', '楷': 'Kai',
-                    '爱': 'Ai', '点': 'Dian', '风': 'Feng', '雅': 'Ya', '黑': 'Hei',
-                    '白': 'Bai', '无': 'Wu', '常': 'Chang', '可': 'Ke', '体': 'Ti', '粗': 'Cu',
-                    '路': 'Lu', '彤': 'Tong', '手': 'Shou', '写': 'Xie',
-                    '刘': 'Liu', '欢': 'Huan', '卡': 'Ka', '通': 'Tong', '手': 'Shou', '书': 'Shu',
-                    '庞': 'Pang', '门': 'Men', '正': 'Zheng', '道': 'Dao', '标': 'Biao', '题': 'Ti', '体': 'Ti', '免': 'Mian', '费': 'Fei', '版': 'Ban',
-                    '新': 'Xin', '叶': 'Ye', '念': 'Nian',
-                    '胡': 'Hu', '晓': 'Xiao', '波': 'Bo', '骚': 'Sao', '包': 'Bao',
-                    '淘': 'Tao', '宝': 'Bao', '买': 'Mai', '菜': 'Cai',
-                    '融': 'Rong', '合': 'He', '像素': 'Pixel', '比例': 'Proportional', '等宽': 'Monospaced',
-                    '中': 'Zh', '文': 'Wen', '简体': 'Hans'
-                };
-                return pinyinMap[char] || char;
-            });
+            .replace(/[^\u4e00-\u9fa5a-zA-Z0-9\-_]/g, '') // 保留中文字符、英文字母、数字、连字符和下划线
+            .replace(/\s+/g, ''); // 移除所有空格
     }
 
     // 生成字体列表配置
